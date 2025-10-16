@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiCalculator.Views.ScientificCalculatorPage"
+             xmlns:viewmodels="clr-namespace:MauiCalculator.ViewModels"
+             Title="Bilimsel Hesap Makinesi"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+
+    <ContentPage.BindingContext>
+        <viewmodels:CalculatorViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="2*,*,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*">
+
+        <Border Grid.Row="0" Grid.ColumnSpan="5" StrokeThickness="0" BackgroundColor="{StaticResource DisplayBackgroundColor}" Padding="10">
+            <Label Style="{StaticResource DisplayLabel}" Text="{Binding DisplayText}"/>
+        </Border>
+
+        <Button Grid.Row="1" Grid.Column="0" Text="√" Style="{StaticResource ScientificButton}" Command="{Binding UnaryOperationCommand}" CommandParameter="sqrt"/>
+        <Button Grid.Row="1" Grid.Column="1" Text="x²" Style="{StaticResource ScientificButton}" Command="{Binding UnaryOperationCommand}" CommandParameter="sqr"/>
+        <Button Grid.Row="1" Grid.Column="2" Text="sin" Style="{StaticResource ScientificButton}" Command="{Binding UnaryOperationCommand}" CommandParameter="sin"/>
+        <Button Grid.Row="1" Grid.Column="3" Text="log" Style="{StaticResource ScientificButton}" Command="{Binding UnaryOperationCommand}" CommandParameter="log"/>
+        <Button Grid.Row="1" Grid.Column="4" Text="tan" Style="{StaticResource ScientificButton}" Command="{Binding UnaryOperationCommand}" CommandParameter="tan"/>
+
+        <Button Grid.Row="2" Grid.Column="0" Text="C" Command="{Binding ClearCommand}" Style="{StaticResource OperatorButton}"/>
+        <Button Grid.Row="2" Grid.Column="1" Text="⌫" Command="{Binding BackspaceCommand}" Style="{StaticResource OperatorButton}"/>
+        <Button Grid.Row="2" Grid.Column="2" Text="x⁻¹" Style="{StaticResource OperatorButton}" Command="{Binding UnaryOperationCommand}" CommandParameter="inverse"/>
+        <Button Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" Text="÷" Style="{StaticResource OperatorButton}" Command="{Binding AppendCommand}" CommandParameter="/"/>
+
+        <Button Grid.Row="3" Grid.Column="0" Text="7" Command="{Binding AppendCommand}" CommandParameter="7"/>
+        <Button Grid.Row="3" Grid.Column="1" Text="8" Command="{Binding AppendCommand}" CommandParameter="8"/>
+        <Button Grid.Row="3" Grid.Column="2" Text="9" Command="{Binding AppendCommand}" CommandParameter="9"/>
+        <Button Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="2" Text="×" Style="{StaticResource OperatorButton}" Command="{Binding AppendCommand}" CommandParameter="*"/>
+
+        <Button Grid.Row="4" Grid.Column="0" Text="4" Command="{Binding AppendCommand}" CommandParameter="4"/>
+        <Button Grid.Row="4" Grid.Column="1" Text="5" Command="{Binding AppendCommand}" CommandParameter="5"/>
+        <Button Grid.Row="4" Grid.Column="2" Text="6" Command="{Binding AppendCommand}" CommandParameter="6"/>
+        <Button Grid.Row="4" Grid.Column="3" Grid.ColumnSpan="2" Text="-" Style="{StaticResource OperatorButton}" Command="{Binding AppendCommand}" CommandParameter="-"/>
+
+        <Button Grid.Row="5" Grid.Column="0" Text="1" Command="{Binding AppendCommand}" CommandParameter="1"/>
+        <Button Grid.Row="5" Grid.Column="1" Text="2" Command="{Binding AppendCommand}" CommandParameter="2"/>
+        <Button Grid.Row="5" Grid.Column="2" Text="3" Command="{Binding AppendCommand}" CommandParameter="3"/>
+        <Button Grid.Row="5" Grid.Column="3" Grid.ColumnSpan="2" Text="+" Style="{StaticResource OperatorButton}" Command="{Binding AppendCommand}" CommandParameter="+"/>
+
+        <Button Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Text="0" Command="{Binding AppendCommand}" CommandParameter="0"/>
+        <Button Grid.Row="6" Grid.Column="2" Text="." Command="{Binding AppendCommand}" CommandParameter="."/>
+        <Button Grid.Row="6" Grid.Column="3" Grid.ColumnSpan="2" Text="=" Style="{StaticResource AccentButton}" Command="{Binding CalculateCommand}"/>
+    </Grid>
+</ContentPage>

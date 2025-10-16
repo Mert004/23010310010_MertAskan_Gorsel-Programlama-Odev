@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Style TargetType="Button" x:Key="BaseButton">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Margin" Value="4"/>
+    </Style>
+
+    <Style TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="{StaticResource NumberButtonBackgroundColor}"/>
+        <Setter Property="TextColor" Value="{StaticResource ButtonTextColor}"/>
+    </Style>
+
+    <Style x:Key="OperatorButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="{StaticResource OperatorButtonBackgroundColor}"/>
+        <Setter Property="TextColor" Value="{StaticResource ButtonTextColor}"/>
+    </Style>
+
+    <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="{StaticResource AccentButtonBackgroundColor}"/>
+        <Setter Property="TextColor" Value="{StaticResource AccentButtonTextColor}"/>
+    </Style>
+
+    <Style x:Key="ScientificButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+        <Setter Property="BackgroundColor" Value="{StaticResource ScientificButtonBackgroundColor}"/>
+        <Setter Property="TextColor" Value="{StaticResource ButtonTextColor}"/>
+        <Setter Property="FontSize" Value="20"/>
+    </Style>
+
+    <Style x:Key="DisplayLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="64"/>
+        <Setter Property="TextColor" Value="{StaticResource PrimaryTextColor}"/>
+        <Setter Property="HorizontalTextAlignment" Value="End"/>
+        <Setter Property="VerticalTextAlignment" Value="End"/>
+        <Setter Property="Margin" Value="10,0,20,0"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+    </Style>
+
+</ResourceDictionary>
